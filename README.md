@@ -79,7 +79,16 @@ AI assistants (Claude and ChatGPT) were used for project planning and for help w
 
 ## Status
 
-Work in progress during the hackathon. Repository currently contains the project scaffold and design. Implementation is ongoing.
+Work in progress during the hackathon.
+
+Implemented so far (with unit tests, `cd server && npm test`):
+- Manipulation screening: prompt-injection, rumour and unsourced-item detection (`services/sanitizer.js`)
+- Citation verification: a claim is verified only if its quoted passage exists in the cited source (`services/citations.js`)
+- Paper-portfolio risk limits and stress test (`services/portfolio.js`)
+- Forecast validation: direction + probability + horizon (`services/forecast.js`)
+- Express API exposing these endpoints, each carrying the risk disclaimer
+
+In progress: LLM agents (Bull, Bear, Risk, Judge), market data integration, React UI.
 
 ## Setup
 
