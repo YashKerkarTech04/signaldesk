@@ -42,7 +42,7 @@ Judges can add an item to the feed and re-run the analysis live. Scenario re-eva
 
 ## Architecture
 
-- **Frontend:** React (Vite)
+- **Frontend:** Next.js (React, TypeScript, Tailwind), built as a static export that the Express server serves
 - **Backend:** Node.js + Express, Server-Sent Events for live agent progress
 - **Storage:** in-memory research sessions (no database needed for the demo)
 - **LLM layer:** common model adapter so providers can be swapped
@@ -52,7 +52,7 @@ Judges can add an item to the feed and re-run the analysis live. Scenario re-eva
 
 ```
 signaldesk/
-├── client/            # React frontend
+├── web/               # Next.js frontend (static export in web/out)
 ├── server/
 │   ├── agents/        # bull, bear, risk, judge
 │   ├── routes/        # API routes
@@ -104,16 +104,16 @@ cp ../.env.example .env      # then add your GEMINI_API_KEY
 npm test
 
 # 2. frontend
-cd ../client
+cd ../web
 npm install
-npm run build                # the server serves client/dist
+npm run build                # creates web/out, which the server serves
 
 # 3. run everything on http://localhost:5000
 cd ../server
 npm start
 ```
 
-For frontend development, run `npm run dev` in `client/` (proxies /api to port 5000).
+For frontend development, run `npm run dev` in `web/` (proxies /api to port 5000, open http://localhost:3000).
 
 ## Team
 
