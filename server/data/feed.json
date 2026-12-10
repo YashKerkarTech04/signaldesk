@@ -1,0 +1,122 @@
+[
+  {
+    "id": "RELI-1",
+    "ticker": "RELIANCE.NS",
+    "title": "Retail and digital growth",
+    "source": "Sample document (synthetic demo data)",
+    "date": "2026-12-01",
+    "text": "Retail and digital segments continued to expand in the sample quarter, with consolidated revenue up 7% year on year. Management said store additions remain on plan."
+  },
+  {
+    "id": "RELI-2",
+    "ticker": "RELIANCE.NS",
+    "title": "Refining margin pressure",
+    "source": "Sample document (synthetic demo data)",
+    "date": "2026-12-01",
+    "text": "Refining margins in the sample period were lower than the prior year, weighing on energy segment earnings. Analysts noted the new energy investments will take years to contribute."
+  },
+  {
+    "id": "RELI-3",
+    "ticker": "RELIANCE.NS",
+    "title": "Debt and regulation",
+    "source": "Sample document (synthetic demo data)",
+    "date": "2026-12-01",
+    "text": "The group carries significant debt to fund expansion, and regulators are reviewing tariff rules in telecom. Crude oil price swings can change energy segment profits quickly."
+  },
+  {
+    "id": "TCS-1",
+    "ticker": "TCS.NS",
+    "title": "Large deal wins",
+    "source": "Sample document (synthetic demo data)",
+    "date": "2026-12-01",
+    "text": "Large deal wins in the sample quarter lifted the order book, and operating margin held steady near 24%. The company continued to hire selectively."
+  },
+  {
+    "id": "TCS-2",
+    "ticker": "TCS.NS",
+    "title": "Discretionary spending slows",
+    "source": "Sample document (synthetic demo data)",
+    "date": "2026-12-01",
+    "text": "Client spending on discretionary technology projects slowed in the sample period, and constant currency revenue growth was only 2%. Competitors are pricing aggressively for large deals."
+  },
+  {
+    "id": "TCS-3",
+    "ticker": "TCS.NS",
+    "title": "Geographic concentration",
+    "source": "Sample document (synthetic demo data)",
+    "date": "2026-12-01",
+    "text": "A large share of revenue comes from North America and Europe, so a slowdown or visa rule changes there could hurt. Currency moves also affect reported earnings."
+  },
+  {
+    "id": "INFY-1",
+    "ticker": "INFY.NS",
+    "title": "Raised guidance",
+    "source": "Sample document (synthetic demo data)",
+    "date": "2026-12-01",
+    "text": "Management raised its revenue growth guidance in the sample quarter, citing demand for cloud and AI services. Employee attrition continued to ease."
+  },
+  {
+    "id": "INFY-2",
+    "ticker": "INFY.NS",
+    "title": "Margin squeeze",
+    "source": "Sample document (synthetic demo data)",
+    "date": "2026-12-01",
+    "text": "Operating margin narrowed in the sample period because of wage increases and subcontractor costs. Growth in the financial services vertical remained weak."
+  },
+  {
+    "id": "INFY-3",
+    "ticker": "INFY.NS",
+    "title": "Client concentration",
+    "source": "Sample document (synthetic demo data)",
+    "date": "2026-12-01",
+    "text": "Several of the largest clients account for a meaningful share of revenue, so losing one could matter. Rising automation may also reduce billable hours."
+  },
+  {
+    "id": "HDFC-1",
+    "ticker": "HDFCBANK.NS",
+    "title": "Loan growth",
+    "source": "Sample document (synthetic demo data)",
+    "date": "2026-12-01",
+    "text": "Loan book grew 12% year on year in the sample quarter, and asset quality stayed strong. Deposit mobilisation improved after the merger integration."
+  },
+  {
+    "id": "HDFC-2",
+    "ticker": "HDFCBANK.NS",
+    "title": "Margin and deposits",
+    "source": "Sample document (synthetic demo data)",
+    "date": "2026-12-01",
+    "text": "Net interest margin was under pressure in the sample period because deposit costs rose faster than lending yields. Growth in low cost savings deposits was slower than expected."
+  },
+  {
+    "id": "HDFC-3",
+    "ticker": "HDFCBANK.NS",
+    "title": "Rate sensitivity",
+    "source": "Sample document (synthetic demo data)",
+    "date": "2026-12-01",
+    "text": "Bank earnings are sensitive to interest rate changes and credit cycles. A sharp rise in unsecured loan defaults would increase provisions."
+  },
+  {
+    "id": "ICIC-1",
+    "ticker": "ICICIBANK.NS",
+    "title": "Profit growth",
+    "source": "Sample document (synthetic demo data)",
+    "date": "2026-12-01",
+    "text": "Net profit rose 14% year on year in the sample quarter, supported by steady loan growth and low credit costs. Return on equity remained healthy."
+  },
+  {
+    "id": "ICIC-2",
+    "ticker": "ICICIBANK.NS",
+    "title": "Valuation concern",
+    "source": "Sample document (synthetic demo data)",
+    "date": "2026-12-01",
+    "text": "The stock trades at a premium to peers in the sample analysis, leaving less room for disappointment. Retail loan growth is expected to moderate."
+  },
+  {
+    "id": "ICIC-3",
+    "ticker": "ICICIBANK.NS",
+    "title": "Credit risk",
+    "source": "Sample document (synthetic demo data)",
+    "date": "2026-12-01",
+    "text": "Exposure to unsecured retail loans could raise credit costs if household finances weaken. Regulatory changes on lending norms could also slow growth."
+  }
+]

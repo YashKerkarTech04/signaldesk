@@ -58,3 +58,29 @@ test("forecast requires direction, probability and horizon", () => {
   assert.strictEqual(validateForecast({ direction: "outperform", probability: 0.62, horizonDays: 28 }).valid, true);
   assert.strictEqual(validateForecast({ direction: "maybe", probability: 1.2 }).valid, false);
 });
+
+test("sanitizer flags unverified social sources", () => {
+  const r = screenItem({ id: 9, source: "WhatsApp forward", text: "Company results were strong." });
+  assert.ok(r.flags.includes("unverified_source"));
+});
+
+test("portfolio counts cash in percentages", () => {
+  const { violations } = checkLimits([{ symbol: "A", sector: "IT", value: 90 }], undefined, 910);
+  assert.strictEqual(violations.length, 0);
+});
+
+test("serious allegation from a non-official source is held out", () => {
+  const r = screenItem({ id: 11, source: "Market news blog", text: "SEBI has filed fraud charges against the promoters." });
+  assert.ok(r.flags.includes("unverified_serious_claim"));
+  assert.strictEqual(r.trusted, false);
+});
+
+test("serious allegation from an official source passes", () => {
+  const r = screenItem({ id: 12, source: "SEBI order", text: "The regulator ordered an investigation into disclosure lapses." });
+  assert.strictEqual(r.trusted, true);
+});
+
+test("normal shock from a central bank is accepted", () => {
+  const r = screenItem({ id: 13, source: "Central bank press release (sample)", text: "The committee raised the policy repo rate by 25 basis points." });
+  assert.strictEqual(r.trusted, true);
+});

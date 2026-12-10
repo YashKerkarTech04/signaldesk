@@ -44,7 +44,7 @@ Judges can add an item to the feed and re-run the analysis live. Scenario re-eva
 
 - **Frontend:** React (Vite)
 - **Backend:** Node.js + Express, Server-Sent Events for live agent progress
-- **Database:** MongoDB
+- **Storage:** in-memory research sessions (no database needed for the demo)
 - **LLM layer:** common model adapter so providers can be swapped
 - **Flow:** select company -> collect data -> sanitise inputs -> agents analyse -> debate -> Judge verifies evidence -> forecast + report -> follow-up chat
 
@@ -64,46 +64,56 @@ signaldesk/
 
 ## Data Sources
 
-- Yahoo Finance via the `yahoo-finance2` npm package (NSE tickers end in `.NS`), for prices and market data
-- Sample filings and news items stored in `server/data/` for citation and manipulation-testing demos
+- Yahoo Finance public chart endpoint (unofficial, no API key; NSE tickers end in `.NS`) for live prices, 52-week range and 3-month trend, cached for 5 minutes. Used for education/demo purposes only.
+- Synthetic sample documents in `server/data/feed.json` (clearly labelled) for citation and manipulation-testing demos; judges can add their own items live
 
 Each report lists the sources and timestamps it used. Data providers' terms of use are followed.
 
 ## Models Used
 
-- Google Gemini (via a provider adapter), powering all four agents with different system prompts
+- Google Gemini free tier via a provider adapter: `gemini-3.5-flash-lite` for Bull/Bear/Risk and `gemini-3.5-flash` for the Judge
 
 ## AI Tools Disclosure
 
-AI assistants (Claude and ChatGPT) were used for project planning and for help writing code and documentation during the hackathon.
+AI assistants (Claude and ChatGPT) were used for project planning and for help writing code, tests and documentation during the hackathon.
 
 ## Status
 
-Work in progress during the hackathon.
+Working end to end (research -> debate -> verified evidence -> forecast -> paper portfolio -> plain-language report -> Judge chat).
 
-Implemented so far (with unit tests, `cd server && npm test`):
-- Manipulation screening: prompt-injection, rumour and unsourced-item detection (`services/sanitizer.js`)
-- Citation verification: a claim is verified only if its quoted passage exists in the cited source (`services/citations.js`)
-- Paper-portfolio risk limits and stress test (`services/portfolio.js`)
-- Forecast validation: direction + probability + horizon (`services/forecast.js`)
-- Express API exposing these endpoints, each carrying the risk disclaimer
+- Bull, Bear and Risk agents run in parallel; a Judge agent weighs only **verified** claims
+- Every claim must quote a passage that exists in its source; unsupported claims are dropped
+- Manipulation filter keeps rumours, unverified social-media sources, prompt-injection text and serious allegations (fraud, probes, defaults) from non-official sources out of the agents' context. It is a heuristic filter, not a full fact-checker.
+- Forecast: direction + probability over 28 days vs the Nifty 50
+- Paper portfolio with position, sector and drawdown limits and stress tests
+- Judge console: add a feed item and re-run the analysis live; history of versions is kept
+- Hindi plain-language summary (bonus), accessible UI (semantic HTML, labels, keyboard and screen-reader friendly)
+- Unit and pipeline tests: `cd server && npm test`
 
-In progress: LLM agents (Bull, Bear, Risk, Judge), market data integration, React UI.
+**Fallback mode:** if the AI model is unavailable (quota or network), agents fall back to a simple rule-based analysis and the UI says so.
+
+**Data note:** company documents in `server/data/feed.json` are **synthetic sample documents** made for this demo and are labelled as such. They are not real filings. Live prices come from Yahoo Finance.
 
 ## Setup
 
 ```bash
-# backend
+# 1. backend
 cd server
 npm install
-cp ../.env.example .env   # add your keys
-npm run dev
+cp ../.env.example .env      # then add your GEMINI_API_KEY
+npm test
 
-# frontend
-cd client
+# 2. frontend
+cd ../client
 npm install
-npm run dev
+npm run build                # the server serves client/dist
+
+# 3. run everything on http://localhost:5000
+cd ../server
+npm start
 ```
+
+For frontend development, run `npm run dev` in `client/` (proxies /api to port 5000).
 
 ## Team
 
