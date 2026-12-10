@@ -71,7 +71,7 @@ Each report lists the sources and timestamps it used. Data providers' terms of u
 
 ## Models Used
 
-- Google Gemini free tier via a provider adapter: `gemini-3.5-flash-lite` for Bull/Bear/Risk and `gemini-3.5-flash` for the Judge
+- Google Gemini free tier (`gemini-3.5-flash-lite` for Bull/Bear/Risk, `gemini-3.5-flash` for the Judge) with automatic failover to Groq (free tier, OpenAI-compatible API) and then to a backup Gemini model, behind one provider adapter (`server/services/llm.js`). If every provider fails, a rule-based fallback keeps the app working and says so on screen.
 
 ## AI Tools Disclosure
 

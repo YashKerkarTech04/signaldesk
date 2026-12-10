@@ -239,7 +239,7 @@ async function chat(session, message) {
   const fb = { answer: r ? `The AI model is unavailable right now. Current forecast: ${r.forecast.direction} with ${Math.round(r.forecast.probability * 100)}% probability over ${r.forecast.horizonDays} days. This is education, not advice.` : "Run an analysis first." };
   if (!r) return fb;
   const slim = { history: session.versions.map((v) => ({ trigger: v.trigger, direction: v.forecast.direction, probability: v.forecast.probability })), whatChangedLastRun: r.whatChanged, forecast: r.forecast, thesis: r.thesis, keyRisks: r.keyRisks, uncertainties: r.uncertainties, disagreements: r.disagreements, rejected: session.rejected, verifiedClaims: r.evidence.filter((c) => c.status === "verified").map((c) => ({ agent: c.agent, text: c.text, sourceId: c.sourceId })), portfolio: { proposedWeightPct: r.portfolio.proposedWeightPct, violations: r.portfolio.violations, stress: r.portfolio.stress } };
-  const out = await askJSON(CHAT_SYSTEM, JSON.stringify({ question: q, report: slim }), fb, "judge");
+  const out = await askJSON(CHAT_SYSTEM, JSON.stringify({ question: q, report: slim }), fb, "judge", { timeoutMs: 10000 });
   return { answer: String(out.answer || fb.answer) };
 }
 

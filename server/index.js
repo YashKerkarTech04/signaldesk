@@ -11,6 +11,11 @@ const { validateForecast } = require("./services/forecast");
 const DEMO_ITEMS = require("./data/demoItems.json");
 
 const app = express();
+app.use((req, res, next) => {
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  next();
+});
 app.use(cors());
 app.use(express.json({ limit: "100kb" }));
 
@@ -22,7 +27,7 @@ const get = (req, res) => {
 const start = (s) =>
   R.runAnalysis(s).catch((e) => {
     console.error(e);
-    s.status = "error";
+    s.status = "failed";
     s.error = e.message;
   });
 
@@ -70,9 +75,11 @@ app.post("/api/portfolio/check", (req, res) => {
 });
 app.post("/api/forecast/validate", (req, res) => res.json(validateForecast(req.body)));
 
-// Serve the built React app (single deployment)
-const dist = path.join(__dirname, "../client/dist");
-if (fs.existsSync(dist)) {
+// Serve the built frontend: web/out (Next.js export) first, then client/dist (old Vite build)
+const dist = [path.join(__dirname, "../web/out"), path.join(__dirname, "../client/dist")].find((d) =>
+  fs.existsSync(path.join(d, "index.html"))
+);
+if (dist) {
   app.use(express.static(dist));
   app.get(/^(?!\/api).*/, (req, res) => res.sendFile(path.join(dist, "index.html")));
 }
